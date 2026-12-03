@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AP CSP Unit 1: Digital Information — Official Graded Assessment (Room 305)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --navy: #0f172a;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --border: #cbd5e1;
+    --text: #1e293b;
+    --muted: #64748b;
+    --green: #15803d;
+    --green-bg: #f0fdf4;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 60px;
+  }
+
+  /* Top Official Exam Banner */
+  .top-bar {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 24px;
+    border-bottom: 4px solid #3b82f6;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .top-bar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .school-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.4px;
+  }
+  .school-sub {
+    font-size: 0.85rem;
+    color: #93c5fd;
+  }
+  .status-pill {
+    background: #1e293b;
+    border: 1px solid #475569;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  .status-pill span { color: #38bdf8; }
+
+  .container {
+    max-width: 960px;
+    margin: 24px auto;
+    padding: 0 18px;
+  }
+
+  /* Card Base */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  }
+
+  /* Login / Registration Screen */
+  .exam-header-box {
+    border-left: 6px solid var(--blue);
+    background: var(--blue-light);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  .exam-header-box h1 {
+    font-size: 1.55rem;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .rules-list {
+    margin-left: 20px;
+    margin-top: 8px;
+    font-size: 0.96rem;
+    color: #334155;
+  }
+  .rules-list li { margin-bottom: 4px; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+    color: var(--navy);
+  }
+  input[type="text"], select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #94a3b8;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #fff;
+  }
+  input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    padding: 13px 24px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { background: #1e40af; }
+
+  /* Research / Help Banner */
+  .research-banner {
+    background: var(--amber-bg);
+    border: 1.5px solid #f59e0b;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .research-text {
+    font-size: 0.94rem;
+    color: #78350f;
+    max-width: 620px;
+  }
+  .research-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .help-chip {
+    background: #fff;
+    border: 1px solid #d97706;
+    color: #92400e;
+    text-decoration: none;
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .help-chip:hover {
+    background: #fef3c7;
+  }
+
+  /* Question Cards */
+  .q-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    transition: border-color 0.2s;
+  }
+  .q-card.locked-correct {
+    border-color: #22c55e;
+    background: #fcfffd;
+  }
+  .q-card.locked-wrong {
+    border-color: #ef4444;
+    background: #fffafa;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .lesson-tag {
+    background: #e2e8f0;
+    color: #334155;
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+  .lock-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+  .lock-open { background: #dbeafe; color: #1e40af; }
+  .lock-done { background: #dcfce7; color: #166534; }
+  .lock-missed { background: #fee2e2; color: #991b1b; }
+
+  .q-prompt {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+  .code-snippet {
+    font-family: "Courier New", monospace;
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.98rem;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .option-label:hover:not(.disabled) {
+    background: #f8fafc;
+    border-color: #94a3b8;
+  }
+  .option-label.disabled {
+    cursor: not-allowed;
+    opacity: 0.85;
+  }
+  .option-label.correct-choice {
+    background: var(--green-bg);
+    border-color: #16a34a;
+    color: #14532d;
+    font-weight: 700;
+  }
+  .option-label.wrong-choice {
+    background: var(--red-bg);
+    border-color: #dc2626;
+    color: #7f1d1d;
+    font-weight: 700;
+  }
+
+  .lock-btn {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    margin-top: 14px;
+  }
+  .lock-btn:hover { background: #1e293b; }
+  .lock-btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+  }
+
+  .feedback-box {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+  .feedback-correct {
+    background: var(--green-bg);
+    border: 1px solid #86efac;
+    color: #166534;
+  }
+  .feedback-wrong {
+    background: var(--red-bg);
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+  }
+
+  /* Final Score Report Card */
+  #score-report {
+    display: none;
+    border: 2.5px solid var(--navy);
+    background: #fff;
+  }
+  .report-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 16px 22px;
+    margin: -24px -28px 20px -28px;
+    border-radius: 9px 9px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .big-grade {
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--blue);
+  }
+  .receipt-code {
+    font-family: "Courier New", monospace;
+    background: #f1f5f9;
+    border: 1px dashed #64748b;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div>
+      <div class="school-title">EXIMIUS COLLEGE PREPARATORY ACADEMY &bull; AP CSP</div>
+      <div class="school-sub">Mr. Santiago (Room 305) &bull; Unit 1: Digital Information Graded Check</div>
+    </div>
+    <div class="status-pill" id="header-status">
+      Status: <span>Awaiting Student Sign-In</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- STEP 1: STUDENT SIGN-IN -->
+  <div class="card" id="signin-card">
+    <div class="exam-header-box">
+      <h1>Unit 1: Digital Information — Official Graded Assessment</h1>
+      <p style="font-size:0.96rem; color:#1e3a8a;">Code.org CS Principles Curriculum Review (Binary, Text, Images, Compression &amp; Ethics)</p>
+      <ul class="rules-list">
+        <li><strong>Graded Assignment:</strong> Your final percentage and verification code will be recorded for your Unit 1 grade.</li>
+        <li><strong>One Attempt Per Question (No Redos):</strong> Once you click <em>"Lock In Final Answer"</em> on a question, your choice is permanently locked and cannot be changed—even if you refresh the page.</li>
+        <li><strong>Open-Web Research Encouraged:</strong> Stuck on a concept? Open a new tab and look it up on Google, Code.org, or Khan Academy <strong>before</strong> locking in your answer!</li>
+      </ul>
+    </div>
+
+    <div class="form-grid">
+      <div>
+        <label for="student-name">Full Name (First and Last Name)</label>
+        <input type="text" id="student-name" placeholder="e.g., Jordan Reyes" autocomplete="off" />
+      </div>
+      <div>
+        <label for="student-period">Class Period</label>
+        <select id="student-period">
+          <option value="">-- Select Period --</option>
+          <option value="Period 1">Period 1</option>
+          <option value="Period 2">Period 2</option>
+          <option value="Period 3">Period 3</option>
+          <option value="Period 4">Period 4</option>
+          <option value="Period 5">Period 5</option>
+          <option value="Period 6">Period 6</option>
+          <option value="Period 7">Period 7</option>
+          <option value="Period 8">Period 8</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="startAssessment()">
+      Begin Graded Assessment &rarr;
+    </button>
+    <p id="signin-error" style="color:#b91c1c; font-weight:700; font-size:0.9rem; margin-top:10px; display:none;">
+      Please enter both your full name and class period before starting.
+    </p>
+  </div>
+
+  <!-- STEP 2: ASSESSMENT QUESTIONS -->
+  <div id="quiz-area" style="display:none;">
+
+    <div class="research-banner">
+      <div class="research-text">
+        <strong>&#128269; Need Help? Look It Up Before Locking In!</strong><br>
+        Because each question only gives you <strong>1 locked attempt</strong>, use online resources to double-check binary conversions, ASCII, RGB pixels, or compression before submitting each question:
+      </div>
+      <div class="research-links">
+        <a class="help-chip" href="https://www.google.com/search?q=binary+to+decimal+converter+and+chart" target="_blank" rel="noopener">Google Binary Help</a>
+        <a class="help-chip" href="https://www.khanacademy.org/computing/ap-computer-science-principles/x2d2f703b37b450a3:digital-information" target="_blank" rel="noopener">Khan Academy Unit 1</a>
+        <a class="help-chip" href="https://studio.code.org/courses/csp-2025/units/1" target="_blank" rel="noopener">Code.org Unit 1</a>
+      </div>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <!-- FINAL REPORT CARD -->
+    <div class="card" id="score-report">
+      <div class="report-header">
+        <div>
+          <div style="font-size:1.25rem; font-weight:800;">OFFICIAL GRADE SUMMARY — UNIT 1</div>
+          <div style="font-size:0.88rem; color:#93c5fd;">Eximius College Preparatory Academy &bull; Mr. Santiago</div>
+        </div>
+        <div style="background:#22c55e; color:#020617; font-weight:800; padding:5px 12px; border-radius:6px; font-size:0.88rem;">
+          SUBMITTED &amp; LOCKED
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div>
+          <p><strong>Student Name:</strong> <span id="rep-name"></span></p>
+          <p><strong>Class Period:</strong> <span id="rep-period"></span></p>
+          <p><strong>Questions Answered:</strong> <span id="rep-count"></span></p>
+          <p><strong>Completed At:</strong> <span id="rep-time"></span></p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:0.9rem; font-weight:700; color:#64748b;">FINAL GRADE</div>
+          <div class="big-grade" id="rep-score">0%</div>
+          <div style="font-weight:700; color:#334155;" id="rep-fraction">0 / 12 Correct</div>
+        </div>
+      </div>
+
+      <div class="receipt-code" id="rep-receipt"></div>
+      <p style="margin-top:12px; font-size:0.92rem; color:#334155;">
+        <strong>Turn-In Instructions:</strong> Screenshot this Grade Summary box (showing your name, period, final percentage, and verification code) and attach it to your Google Classroom assignment, or show Mr. Santiago at your desk.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const QUESTIONS = [
+    {
+      id: "q1",
+      lesson: "Lesson 2 & 3: Representing Information",
+      prompt: "What is the smallest unit of digital information that a computer can store or transmit?",
+      options: [
+        "A byte (8 characters)",
+        "A bit (a single 0 or 1)",
+        "A pixel (a colored dot)",
+        "An ASCII table"
+      ],
+      answer: 1,
+      explanation: "A bit (short for 'binary digit') is the smallest unit of data and holds a single value: 0 or 1."
+    },
+    {
+      id: "q2",
+      lesson: "Lesson 4: Binary Numbers",
+      prompt: "Convert the 4-bit binary number below into a standard decimal (base-10) number:",
+      code: "1011",
+      options: [
+        "9",
+        "10",
+        "11",
+        "13"
+      ],
+      answer: 2,
+      explanation: "Using place values (8 + 0 + 2 + 1), 1011 in binary equals 11 in decimal."
+    },
+    {
+      id: "q3",
+      lesson: "Lesson 4: Binary Numbers",
+      prompt: "How many total distinct values (numbers) can be represented using 3 bits?",
+      options: [
+        "3 values (0 to 2)",
+        "6 values (0 to 5)",
+        "8 values (0 to 7)",
+        "16 values (0 to 15)"
+      ],
+      answer: 2,
+      explanation: "With n bits, you can represent 2^n values. 2^3 = 8 possible combinations (000 through 111)."
+    },
+    {
+      id: "q4",
+      lesson: "Lesson 5: Overflow and Rounding",
+      prompt: "A computer system uses only 4 bits to store positive integers (maximum value = 15). What happens if the program tries to calculate 12 + 6 = 18?",
+      options: [
+        "An overflow error occurs because 18 requires more than 4 bits to represent.",
+        "The computer automatically switches to base-10 decimal mode.",
+        "Lossy compression shrinks the number 18 so it fits in 4 bits.",
+        "The screen turns black until a 5th bit is downloaded."
+      ],
+      answer: 0,
+      explanation: "An overflow error happens when a calculation produces a value larger than the fixed number of bits allocated can store."
+    },
+    {
+      id: "q5",
+      lesson: "Lesson 5: Overflow and Rounding",
+      prompt: "Why do computers sometimes produce tiny rounding errors with decimal numbers like 0.1 + 0.2 = 0.30000000000000004?",
+      options: [
+        "Because computers have a virus in their math processor.",
+        "Because some base-10 fractions repeat infinitely in binary and must be rounded to fit finite bits.",
+        "Because ASCII does not allow decimal points.",
+        "Because hexadecimal ignores numbers smaller than 1."
+      ],
+      answer: 1,
+      explanation: "Just like 1/3 = 0.3333... in decimal, fractions like 1/10 repeat infinitely in binary and get rounded when stored in a fixed number of bits."
+    },
+    {
+      id: "q6",
+      lesson: "Lesson 6: Representing Text",
+      prompt: "In Code.org's Representing Text lesson, how does a computer know whether the binary sequence 01000001 means the letter 'A' or the number 65?",
+      options: [
+        "Binary for letters is written in italics.",
+        "The software/context determines how those bits are interpreted (e.g., using the ASCII standard for text).",
+        "Numbers always start with a 1, while letters always start with a 0.",
+        "Computers cannot store both letters and numbers in the same file."
+      ],
+      answer: 1,
+      explanation: "Bits themselves have no inherent meaning—the program reading the file decides whether to interpret them as numbers, ASCII text, or pixels."
+    },
+    {
+      id: "q7",
+      lesson: "Lesson 7: Black and White Images",
+      prompt: "In a digital image, what is 'sampling'?",
+      options: [
+        "Deleting half the pixels to make a file smaller.",
+        "Measuring and recording the color/brightness of an analog image at regular intervals (pixels) to digitize it.",
+        "Printing an image onto paper to check its colors.",
+        "Encrypting an image with a password."
+      ],
+      answer: 1,
+      explanation: "Sampling takes a continuous analog image and breaks it into discrete grid measurements (pixels) so a computer can store it."
+    },
+    {
+      id: "q8",
+      lesson: "Lesson 8: Color Images",
+      prompt: "An RGB pixel has the color values Red = 255, Green = 255, Blue = 0. What color will appear on the screen?",
+      options: [
+        "Black",
+        "White",
+        "Yellow",
+        "Purple"
+      ],
+      answer: 2,
+      explanation: "In additive RGB light mixing, full Red (255) + full Green (255) + zero Blue (0) produces bright Yellow."
+    },
+    {
+      id: "q9",
+      lesson: "Lesson 8: Color Images",
+      prompt: "If you increase the number of bits per pixel (color depth) in an image from 3 bits to 24 bits, what is the main tradeoff?",
+      options: [
+        "The image has far more color detail, but the file size becomes much larger.",
+        "The image becomes black and white, and the file size shrinks.",
+        "The image loads faster over slow Wi-Fi.",
+        "The pixels become physically larger on your monitor."
+      ],
+      answer: 0,
+      explanation: "More bits per pixel allows millions of colors (24-bit True Color) instead of just 8 colors, at the cost of a larger file size."
+    },
+    {
+      id: "q10",
+      lesson: "Lesson 9: Lossless Compression",
+      prompt: "Which statement accurately describes LOSSLESS compression (like ZIP or PNG)?",
+      options: [
+        "It permanently deletes unimportant details so the original file can never be restored.",
+        "It reduces file size by finding repeated patterns, and the exact original data can be 100% reconstructed.",
+        "It only works on audio and video files, never on text.",
+        "It makes files larger so they are harder to hack."
+      ],
+      answer: 1,
+      explanation: "Lossless compression encodes repeated patterns more efficiently without throwing away any original bits."
+    },
+    {
+      id: "q11",
+      lesson: "Lesson 10: Lossy Compression",
+      prompt: "When would LOSSY compression (like JPEG or MP3) be the BETTER choice over lossless compression?",
+      options: [
+        "When sending a bank spreadsheet where every single digit must remain exact.",
+        "When storing a text document of computer code that must compile without errors.",
+        "When streaming music or sharing photos online where a tiny drop in quality is unnoticeable and a small file size matters.",
+        "When backing up medical records."
+      ],
+      answer: 2,
+      explanation: "Lossy compression shrinks media files dramatically by discarding details human eyes/ears barely notice, making it ideal for photos, audio, and streaming."
+    },
+    {
+      id: "q12",
+      lesson: "Lesson 11: Intellectual Property",
+      prompt: "A creator wants to share their digital artwork online so anyone can remix and reuse it for free, as long as they give credit to the original artist. Which license should they use?",
+      options: [
+        "Strict All-Rights-Reserved Copyright with no permissions",
+        "Creative Commons (CC BY — Attribution)",
+        "A private patent",
+        "Lossy compression"
+      ],
+      answer: 1,
+      explanation: "Creative Commons licenses let creators keep their copyright while granting the public permission to share and remix their work under clear conditions like Attribution (BY)."
+    }
+  ];
+
+  const STORAGE_KEY = "eximius_csp_unit1_exam_v1";
+  let state = {
+    started: false,
+    name: "",
+    period: "",
+    answers: {}, // { q1: selectedIndex }
+    completedAt: null
+  };
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        state = JSON.parse(saved);
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
+  function startAssessment() {
+    const nameInput = document.getElementById("student-name").value.trim();
+    const periodInput = document.getElementById("student-period").value;
+    const err = document.getElementById("signin-error");
+
+    if (!nameInput || !periodInput) {
+      err.style.display = "block";
+      return;
+    }
+    err.style.display = "none";
+
+    state.started = true;
+    state.name = nameInput;
+    state.period = periodInput;
+    saveState();
+    renderExam();
+  }
+
+  function renderExam() {
+    if (!state.started) return;
+
+    document.getElementById("signin-card").style.display = "none";
+    document.getElementById("quiz-area").style.display = "block";
+
+    const container = document.getElementById("questions-container");
+    container.innerHTML = "";
+
+    QUESTIONS.forEach((q, idx) => {
+      const lockedChoice = state.answers[q.id];
+      const isLocked = lockedChoice !== undefined;
+      const isCorrect = isLocked && lockedChoice === q.answer;
+
+      const card = document.createElement("div");
+      card.className = "q-card" + (isLocked ? (isCorrect ? " locked-correct" : " locked-wrong") : "");
+      card.id = `card-${q.id}`;
+
+      let badgeHtml = `<span class="lock-badge lock-open">1 Attempt Remaining</span>`;
+      if (isLocked) {
+        badgeHtml = isCorrect
+          ? `<span class="lock-badge lock-done">&#10003; Locked — Correct (+1 pt)</span>`
+          : `<span class="lock-badge lock-missed">&#10007; Locked — Incorrect (0 pts)</span>`;
+      }
+
+      let codeHtml = q.code ? `<div class="code-snippet">${q.code}</div>` : "";
+
+      let optionsHtml = `<div class="options-list">`;
+      q.options.forEach((optText, optIdx) => {
+        let extraClass = "";
+        let checkedAttr = "";
+        let disabledAttr = "";
+
+        if (isLocked) {
+          disabledAttr = "disabled";
+          extraClass += " disabled";
+          if (optIdx === lockedChoice) {
+            checkedAttr = "checked";
+            extraClass += isCorrect ? " correct-choice" : " wrong-choice";
+          } else if (optIdx === q.answer && !isCorrect) {
+            extraClass += " correct-choice";
+          }
+        }
+
+        optionsHtml += `
+          <label class="option-label ${extraClass}">
+            <input type="radio" name="${q.id}" value="${optIdx}" ${checkedAttr} ${disabledAttr} />
+            <span>${optText}</span>
+          </label>
+        `;
+      });
+      optionsHtml += `</div>`;
+
+      let feedbackHtml = "";
+      if (isLocked) {
+        feedbackHtml = `
+          <div class="feedback-box ${isCorrect ? "feedback-correct" : "feedback-wrong"}" style="display:block;">
+            ${isCorrect ? "Locked In — Correct! " : "Locked In — Incorrect. "} ${q.explanation}
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="q-meta">
+          <span class="lesson-tag">Question ${idx + 1} of ${QUESTIONS.length} &bull; ${q.lesson}</span>
+          ${badgeHtml}
+        </div>
+        <div class="q-prompt">${q.prompt}</div>
+        ${codeHtml}
+        ${optionsHtml}
+        ${!isLocked ? `<button class="lock-btn" onclick="lockQuestion('${q.id}')">Lock In Final Answer (No Redos)</button>` : ""}
+        ${feedbackHtml}
+      `;
+
+      container.appendChild(card);
+    });
+
+    updateProgressAndReport();
+  }
+
+  function lockQuestion(qId) {
+    if (state.answers[qId] !== undefined) return; // Permanently prevent redos
+
+    const selected = document.querySelector(`input[name="${qId}"]:checked`);
+    if (!selected) {
+      alert("Please select an answer choice before locking in your answer.");
+      return;
+    }
+
+    state.answers[qId] = parseInt(selected.value, 10);
+
+    if (Object.keys(state.answers).length === QUESTIONS.length && !state.completedAt) {
+      state.completedAt = new Date().toLocaleString();
+    }
+
+    saveState();
+    renderExam();
+  }
+
+  function updateProgressAndReport() {
+    const answeredCount = Object.keys(state.answers).length;
+    let correctCount = 0;
+
+    QUESTIONS.forEach(q => {
+      if (state.answers[q.id] === q.answer) {
+        correctCount++;
+      }
+    });
+
+    const headerStatus = document.getElementById("header-status");
+    headerStatus.innerHTML = `${escapeHtml(state.name)} (${escapeHtml(state.period)}) &bull; Locked: <span>${answeredCount}/${QUESTIONS.length}</span>`;
+
+    if (answeredCount === QUESTIONS.length) {
+      const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+      const report = document.getElementById("score-report");
+      report.style.display = "block";
+
+      document.getElementById("rep-name").textContent = state.name;
+      document.getElementById("rep-period").textContent = state.period;
+      document.getElementById("rep-count").textContent = `${answeredCount} of ${QUESTIONS.length} Questions Locked`;
+      document.getElementById("rep-time").textContent = state.completedAt || new Date().toLocaleString();
+      document.getElementById("rep-score").textContent = `${pct}%`;
+      document.getElementById("rep-fraction").textContent = `${correctCount} / ${QUESTIONS.length} Correct`;
+
+      // Generate deterministic verification code so students can't fake a screenshot easily
+      const rawSig = `${state.name.toUpperCase()}|${state.period}|${correctCount}/${QUESTIONS.length}|U1CSP`;
+      let hash = 0;
+      for (let i = 0; i < rawSig.length; i++) {
+        hash = ((hash << 5) - hash) + rawSig.charCodeAt(i);
+        hash |= 0;
+      }
+      const codeHex = Math.abs(hash).toString(16).toUpperCase().padStart(6, "0");
+      document.getElementById("rep-receipt").textContent =
+        `VERIFICATION CODE: EXIMIUS-U1-${codeHex}-${correctCount}OF${QUESTIONS.length}`;
+    }
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
+  loadState();
+  if (state.started) {
+    renderExam();
+  }
+</script>
+</body>
+</html>
